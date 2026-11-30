@@ -12,7 +12,7 @@ import numpy as np
 
 from profiling.profiling_class import ProfilingData
 from simulator.simulator import CloudEdgeSimulator
-from models.unified_ppo_cot_v1 import UnifiedPPOCOT
+from models.unified_ppo_cot import UnifiedPPOCOT
 
 
 # ------------------------------------------------------------------ helpers
