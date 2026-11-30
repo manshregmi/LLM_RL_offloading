@@ -38,10 +38,14 @@ class CloudEdgeSimulator:
         self.eos_simulator = EosSimulator(graph_index=self.profiling.graph_index)
 
         self.total_pipeline = total_pipeline
+        self.is_idle_data = False
+
         # Default bandwidth CSV path
 
 
         self.contention_csv_path = os.path.join("simulator", "data", "contention.csv")
+        # self.contention_csv_path = os.path.join("simulator", "data", "contention_log_20260811_103925.csv")
+
         try:
             self.contention_map = load_contention_map_from_csv(self.contention_csv_path)
         except Exception as e:
@@ -116,14 +120,28 @@ class CloudEdgeSimulator:
         return int(row["i"]), int(row["j"]), int(row["k"]), float(row['bandwidth_mbps'])
     # ================= Episode Time =================
 
+    # def reset_episode_time(self):
+    #     """Reset time tracking for a new episode"""
+    #     self.cumulative_time_seconds = 0.0
+    #     self.episode_start_time = 0.0
+
+    #     if self.bandwidth_tracker:
+    #         max_time = self.bandwidth_tracker.normalized_timestamps[-1]
+    #         self.episode_offset = random.uniform(0, max_time * 0.9)
+
     def reset_episode_time(self):
-        """Reset time tracking for a new episode"""
         self.cumulative_time_seconds = 0.0
         self.episode_start_time = 0.0
 
-        if self.bandwidth_tracker:
-            max_time = self.bandwidth_tracker.normalized_timestamps[-1]
-            self.episode_offset = random.uniform(0, max_time * 0.9)
+        if self.contention_trace_times is not None:
+            start_time = float(self.contention_trace_times[0])
+            end_time = float(self.contention_trace_times[-1])
+
+            self.episode_offset = random.uniform(
+                start_time, end_time
+            )
+        else:
+            self.episode_offset = 0.0
 
     # def get_current_bandwidth(self) -> float:
     #     """Get current bandwidth in MBps (Megabytes per second)"""
@@ -296,25 +314,25 @@ class CloudEdgeSimulator:
             )
 
             if model_idx == 0:       # LLaMA
-                print(f"LLAMA {model_idx}")
+                # print(f"LLAMA {model_idx}")
                 contention_extra = llama_extra
 
             elif model_idx == 1:     # YOLOS
-                print(f"YOLOS {model_idx}")
+                # print(f"YOLOS {model_idx}")
                 contention_extra = yolos_extra
 
             elif model_idx == 2:     # BART
-                print(f"BART {model_idx}")
+                # print(f"BART {model_idx}")
                 contention_extra = bart_extra
 
             else:
-                print(f"did not satisfied {model_idx}")
+                # print(f"did not satisfied {model_idx}")
                 contention_extra = 0.0
 
             cloud_proc_ms = float(self.profiling.get_node_cloud_time(layer,node_idx))
 
-            # effective_cloud_times.append(max(0.0, (cloud_proc_ms + contention_extra)))
-            effective_cloud_times.append(max(0.0, (contention_extra)))
+            effective_cloud_times.append(max(0.0, (cloud_proc_ms + contention_extra)))
+            # effective_cloud_times.append(max(0.0, (contention_extra)))
 
 
         # Multiple cloud nodes execute in parallel.
@@ -528,7 +546,7 @@ class CloudEdgeSimulator:
 
         # Update cumulative time
         self.cumulative_time_seconds += completion_time_s
-        print(f"EOS1 {self.isEos1} and  EOS 2 {self.isEos2} has total time {completion_time_s*1000} for level {self.layer_index} with bandwidth {current_state[0]}, and transmission time {(max_transmission_time*1000)}  and cloudlet computation {cloud_pending_ms},and idle time is {(actual_idle_time_s*1000)} and segment {current_state[2]} and assignment vector is {current_action}", )
+        # print(f"EOS1 {self.isEos1} and  EOS 2 {self.isEos2}, bandwidth is {bandwidth} MBps,  has total time {completion_time_s*1000} for level {self.layer_index} with bandwidth {current_state[0]}, and transmission time {(max_transmission_time*1000)}  and cloudlet computation {cloud_pending_ms},and idle time is {(actual_idle_time_s*1000)} and segment {current_state[2]} and assignment vector is {current_action}", )
         return completion_time_s
 
     # ================= PURE LATENCY REWARD =================

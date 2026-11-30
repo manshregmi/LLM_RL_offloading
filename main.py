@@ -177,7 +177,7 @@ if __name__ == "__main__":
         # print("=" * 80)
         
         # Define number of episodes for training and baselines
-        TRAIN_EPISODES = 1
+        TRAIN_EPISODES = 10000
 
         BASELINE_EPISODES = 1
         
@@ -196,7 +196,7 @@ if __name__ == "__main__":
             # profiling_data=cascaded_profiling_data,
             profiling_data = profiling_data,
             episodes=TRAIN_EPISODES,
-            is_test=False,           # Training mode
+            is_test=True,           # Training mode
             verbose=False,            # Print progress
             total_pipelines=n
         )
