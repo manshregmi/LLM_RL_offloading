@@ -1,15 +1,23 @@
 """
-Unified PPO-COT — Option B (two heads, one PPO).
+Unified PPO-COT — supports "full" and "no_vote" grouping modes.
 
-Replaces TabularActorCriticAgent (offload A2C) + GroupingRL (K tabular A2C)
-with one neural PPO:
-  - Top head samples K once per episode ({0=whole-edge, 1=whole-cloud, 2..=K}).
-  - Graph layer range split into K contiguous groups.
-  - Each group's nodes partitioned into maximal serial chains (subgroups)
-    via union-find over intra-group DAG edges.
-  - Per-node Bernoulli sample within each subgroup, then majority vote
-    (ties -> previous subgroup; first of episode -> 0).
-  - Two value heads, one optimizer, one backward pass.
+  "full"    : top head samples K; K groups → serial-chain subgroups;
+              per-node Bernoulli then MAJORITY VOTE over the subgroup's
+              samples, one action executed for all nodes in the subgroup.
+
+  "no_vote" : identical hierarchy and identical per-subgroup execution,
+              but the aggregation step is removed — a SINGLE Bernoulli
+              sample (the first node's) is taken and executed for all
+              nodes in the subgroup.
+
+In both modes:
+  - one executed action per subgroup (same invariant)
+  - one Decision row per subgroup
+  - same reward formula: -attributed_latency / (D * 1) per subgroup
+  - same GAE estimator class (single-step here, N-step in full)
+
+The ablation isolates: does averaging N Bernoulli samples via majority
+vote beat committing a single sampled action?
 """
 
 import os
@@ -88,6 +96,7 @@ class UnifiedPPOCOT:
         simulator: CloudEdgeSimulator,
         k_choices: Optional[List[int]] = None,
         total_pipelines: int = 1,
+        grouping_mode: str = "full",          # "full" | "no_vote"
         learning_rate: float = 3e-4,
         clip_eps: float = 0.2,
         epochs: int = 4,
@@ -105,9 +114,12 @@ class UnifiedPPOCOT:
         cont_max: float = 45.0,
         seed: int = 42,
     ):
+        if grouping_mode not in ("full", "no_vote"):
+            raise ValueError(f"Unsupported grouping_mode: {grouping_mode}")
         torch.manual_seed(seed)
         np.random.seed(seed)
 
+        self.grouping_mode = grouping_mode
         self.profiling = profiling
         self.simulator = simulator
         self.n_layers  = len(profiling.layers)
@@ -337,7 +349,17 @@ class UnifiedPPOCOT:
         self, state,
         *, g_id, n_groups, s_id, n_subgroups,
         group_start, group_end, layer,
-    ) -> Tuple[int, List[Decision]]:
+    ) -> Tuple[Dict[Tuple[int, int], int], List[Decision]]:
+        """
+        Sample and commit ONE action for this subgroup.
+
+        full    : sample every node, majority vote → one committed action.
+        no_vote : sample ONCE (the first node's sample) → committed action.
+
+        In both modes:
+          - exactly one Decision row is appended per subgroup
+          - the returned dict assigns the SAME committed action to every node
+        """
         plan = self._current_plan
         subgroup = plan.groups[g_id][s_id]
 
@@ -349,32 +371,59 @@ class UnifiedPPOCOT:
         )
         x = torch.as_tensor(feat).unsqueeze(0)
 
-        decisions, votes = [], []
-        for _ in subgroup:
+        if self.grouping_mode == "full":
+            # --- Majority vote over |subgroup| samples ---
+            votes = []
+            last_logit = None
+            last_v_bin  = None
+            for _ in subgroup:
+                _, logit, _, v_bin = self.net(x)
+                last_logit = logit
+                last_v_bin = v_bin
+                dist = Bernoulli(logits=logit.squeeze(0))
+                if self._eval_mode:
+                    a = int((logit.squeeze(0) > 0).long().item())
+                else:
+                    a = int(dist.sample().item())
+                votes.append(a)
+
+            n0, n1 = votes.count(0), votes.count(1)
+            if n0 == n1:
+                final = (self.prev_subgroup_action
+                         if self.prev_subgroup_action is not None else 0)
+            else:
+                final = 0 if n0 > n1 else 1
+            self.prev_subgroup_action = final
+
+            # Record ONE decision row per subgroup, with the committed
+            # action.  Log-prob / value are from the shared policy/value.
+            dist = Bernoulli(logits=last_logit.squeeze(0))
+            lp = float(dist.log_prob(torch.tensor(float(final))))
+            decisions = [Decision(
+                features=feat, kind="binary", action=final,
+                old_logp=lp, value=float(last_v_bin.item()),
+                group=g_id, subgroup=s_id,
+            )]
+        else:
+            # --- no_vote: single sample is the committed action ---
             _, logit, _, v_bin = self.net(x)
             dist = Bernoulli(logits=logit.squeeze(0))
             if self._eval_mode:
-                a = int((logit.squeeze(0) > 0).long().item())
+                final = int((logit.squeeze(0) > 0).long().item())
             else:
-                a = int(dist.sample().item())
-            lp = float(dist.log_prob(torch.tensor(float(a))))
-            decisions.append(Decision(
-                features=feat, kind="binary", action=a,
+                final = int(dist.sample().item())
+            lp = float(dist.log_prob(torch.tensor(float(final))))
+            self.prev_subgroup_action = final
+
+            decisions = [Decision(
+                features=feat, kind="binary", action=final,
                 old_logp=lp, value=float(v_bin.item()),
                 group=g_id, subgroup=s_id,
-            ))
-            votes.append(a)
+            )]
 
-        n0, n1 = votes.count(0), votes.count(1)
-        if n0 == n1:
-            final = (self.prev_subgroup_action
-                     if self.prev_subgroup_action is not None else 0)
-        else:
-            final = 0 if n0 > n1 else 1
-        self.prev_subgroup_action = final
-
+        node_actions = {node: final for node in subgroup}
         self.trajectory.extend(decisions)
-        return final, decisions
+        return node_actions, decisions
 
     def record_subgroup_latency(self, latency_s: float, decisions: List[Decision]):
         if not decisions:
@@ -497,33 +546,39 @@ class UnifiedPPOCOT:
                 "feature_dim": self.feature_dim,
                 "n_k": self.n_k,
                 "k_choices": self.k_choices,
+                "grouping_mode": self.grouping_mode,
             },
         }, file)
-        print(f"[UnifiedPPOCOT] Saved to {file}")
+        print(f"[UnifiedPPOCOT:{self.grouping_mode}] Saved to {file}")
 
     def load(self, file: str = "unified_ppo_cot.pt") -> bool:
         if not os.path.exists(file):
-            print(f"[UnifiedPPOCOT] No checkpoint at {file} — starting fresh.")
+            print(f"[UnifiedPPOCOT:{self.grouping_mode}] No checkpoint at {file} — starting fresh.")
             return False
         ckpt = torch.load(file, map_location="cpu")
-        saved_dim = ckpt["meta"]["feature_dim"]
-        saved_k   = ckpt["meta"]["n_k"]
+        saved_dim  = ckpt["meta"]["feature_dim"]
+        saved_k    = ckpt["meta"]["n_k"]
+        saved_mode = ckpt["meta"].get("grouping_mode", "full")
         if saved_dim != self.feature_dim or saved_k != self.n_k:
-            print(f"[UnifiedPPOCOT] WARN: checkpoint dim={saved_dim}, n_k={saved_k} "
-                  f"doesn't match current dim={self.feature_dim}, n_k={self.n_k}. "
+            print(f"[UnifiedPPOCOT:{self.grouping_mode}] WARN: shape mismatch. "
                   f"Starting fresh.")
+            return False
+        if saved_mode != self.grouping_mode:
+            print(f"[UnifiedPPOCOT:{self.grouping_mode}] WARN: checkpoint mode "
+                  f"'{saved_mode}' != '{self.grouping_mode}'. Starting fresh.")
             return False
         self.net.load_state_dict(ckpt["net"])
         self.optimizer.load_state_dict(ckpt["optimizer"])
         self.total_episodes          = ckpt["meta"]["total_episodes"]
         self.best_episode_latency_ms = ckpt["meta"]["best_latency_ms"]
-        print(f"[UnifiedPPOCOT] Loaded from {file} "
+        print(f"[UnifiedPPOCOT:{self.grouping_mode}] Loaded {file} "
               f"(episodes={self.total_episodes}, "
               f"best={self.best_episode_latency_ms:.1f}ms)")
         return True
 
     def episode_summary(self) -> Dict[str, Any]:
         return {
+            "grouping_mode":           self.grouping_mode,
             "total_episodes":          self.total_episodes,
             "best_episode_latency_ms": self.best_episode_latency_ms,
             "last_plan_mode":          (self.last_episode_plan.mode
