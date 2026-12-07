@@ -13,12 +13,13 @@ import numpy as np
 from profiling.profiling_class import ProfilingData
 from simulator.simulator import CloudEdgeSimulator
 from models.unified_ppo_cot_v1 import UnifiedPPOCOT
+from plot_training_assignment import AssignmentRecorder, plot_history
 
 
 # ------------------------------------------------------------------ helpers
 
 IDLE_TRACE = os.path.join(
-    "simulator", "data", "contention_log_20260823_152331.csv"
+    "simulator", "data", "contention_log_20261203_062427.csv"
 )
 
 MOVING_TRACE = os.path.join(
@@ -62,29 +63,25 @@ def configure_simulator(
     return checkpoint_path, contention_trace_path, environment
 
 
-def create_initial_state(simulator):
-    """Same as run_a2c.create_initial_state."""
+def create_initial_state(simulator, previous_state=None):
+    """Carry environment observations across episodes, but reset graph context."""
+    if previous_state is None:
+        bandwidth = 12.0
+        cloud_contention = 0.0
+    else:
+        bandwidth = previous_state[0]
+        cloud_contention = previous_state[1]
 
-    bandwidth = 12
-    cloud_contention = 0.0
-    previous_assignment = None
-
-    segment = simulator.get_segment_tuple(0)
-
-    return (
-        bandwidth,
-        cloud_contention,
-        segment,
-        previous_assignment,
-    )
+    return (bandwidth, cloud_contention, simulator.get_segment_tuple(0), None)
 
 
 def _execute_episode(
     agent: UnifiedPPOCOT,
     simulator,
     initial_state,
-) -> float:
-    """Run one full episode. Returns total_latency_s."""
+    assignment_callback=None,
+) -> tuple:
+    """Run one full episode. Return (total_latency_s, terminal_state)."""
 
     plan = agent.start_episode(initial_state)
     total_latency_s = 0.0
@@ -103,6 +100,8 @@ def _execute_episode(
             action_matrix = np.zeros((n, 2), dtype=int)
             action_matrix[:, 0] = layer
             action_matrix[:, 1] = plan.whole_action
+            if assignment_callback is not None:
+                assignment_callback(layer, action_matrix.copy())
 
             next_layer = min(
                 layer + 1,
@@ -134,7 +133,7 @@ def _execute_episode(
 
         agent.finish_episode(total_latency_s)
 
-        return total_latency_s
+        return total_latency_s, state
 
     # ---------- Partitioned path ----------
 
@@ -202,6 +201,10 @@ def _execute_episode(
 
                     break
 
+        # Record committed assignments for the partitioned path
+        if assignment_callback is not None:
+            assignment_callback(layer, action_matrix.copy())
+
         # Obtain next-state bandwidth and cloud contention
         next_layer = min(
             layer + 1,
@@ -265,7 +268,7 @@ def _execute_episode(
     # Record episode-level latency
     agent.finish_episode(total_latency_s)
 
-    return total_latency_s
+    return total_latency_s, state
 
 
 # ------------------------------------------------------------------ training
@@ -280,6 +283,8 @@ def train_ppo_cot(
     checkpoint_path: str = None,
     print_interval: int = 10,
     contention_trace_path: str = None,
+    record_assignments: bool = True,
+    resume: bool = True,
 ):
     """
     Mirrors run_a2c.train_a2c_agent's signature + return shape:
@@ -314,8 +319,13 @@ def train_ppo_cot(
         total_pipelines=total_pipelines,
     )
 
-    # Load checkpoint
-    agent.load(checkpoint_path)
+    # Preserve existing resume behavior unless explicitly disabled.
+    if resume:
+        agent.load(checkpoint_path)
+    elif os.path.exists(checkpoint_path):
+        raise FileExistsError(f"Fresh training requires a new checkpoint path: {checkpoint_path}")
+    if not is_test:
+        os.makedirs(os.path.dirname(checkpoint_path) or ".", exist_ok=True)
 
     if verbose:
 
@@ -348,21 +358,51 @@ def train_ppo_cot(
     episode_overhead_s = []
     episode_tokens = []
 
+    # Passive logging: one row per episode, one column per graph node.
+    assignment_recorder = None
+    if record_assignments and not is_test:
+        assignment_recorder = AssignmentRecorder(simulator.profiling, episodes)
+        checkpoint_stem = os.path.splitext(os.path.basename(checkpoint_path))[0]
+        assignment_prefix = os.path.join(
+            "results", "training_assignments",
+            f"{profiling_data.graph_index}_{environment}_p{total_pipelines}_ep{episodes}",
+            checkpoint_stem,
+        )
+
     # ---------- Training loop ----------
+
+    initial_state = create_initial_state(simulator)
 
     for episode in range(episodes):
 
-        initial_state = create_initial_state(simulator)
+        if assignment_recorder is not None:
+            assignment_recorder.begin_episode()
 
         t0 = time.time()
 
-        total_latency_s = _execute_episode(
+        total_latency_s, terminal_state = _execute_episode(
             agent,
             simulator,
             initial_state,
+            assignment_callback=(
+                assignment_recorder.record if assignment_recorder is not None else None
+            ),
         )
 
         overhead_s = time.time() - t0
+
+        # Preserve the final environment observations for the next episode.
+        next_initial_state = create_initial_state(simulator, terminal_state)
+        # if verbose and (episode < 10 or episode % print_interval == 0):
+        #     print(
+        #         f"Episode {episode + 1:5d} | "
+        #         f"BW: {initial_state[0]:.4f} -> {next_initial_state[0]:.4f} MB/s | "
+        #         f"Contention: {initial_state[1]:.4f} -> {next_initial_state[1]:.4f}"
+        #     )
+        initial_state = next_initial_state
+
+        if assignment_recorder is not None:
+            assignment_recorder.end_episode()
 
         total_tokens = simulator.get_total_generated_tokens(True)
 
@@ -407,6 +447,12 @@ def train_ppo_cot(
     if not is_test:
 
         agent.save(checkpoint_path)
+
+    # Save the complete history before plotting. No policy inference is performed.
+    if assignment_recorder is not None:
+        history_path, segments_path = assignment_recorder.save(assignment_prefix)
+        plot_history(history_path, segments_path,
+                     output_path=f"{assignment_prefix}_distribution.png", show=False)
 
     # ---------- Training summary ----------
 
@@ -465,9 +511,11 @@ def evaluate_ppo_cot(
     num_episodes: int = 100,
     total_pipelines: int = 1,
     contention_trace_path: str = None,
+    assignment_callback=None,
+    stochastic=False,
 ):
     """
-    Greedy evaluation run.
+    Evaluate the trained policy with greedy or stochastic action selection.
 
     Returns:
         (latencies_ms, groups_per_ep)
@@ -507,29 +555,34 @@ def evaluate_ppo_cot(
 
     # Load the corresponding trained checkpoint
     if not agent.load(checkpoint_path):
+        raise RuntimeError(f"Failed to load checkpoint: {checkpoint_path}")
 
-        print(
-            "[evaluate_ppo_cot] No checkpoint — "
-            "evaluating untrained policy."
-        )
-
-    # Enable greedy evaluation
-    agent.set_eval_mode(True)
+    # Select actions without updating model weights.
+    agent.set_eval_mode(not stochastic)
+    agent.net.eval()
+    print(f"Action selection: {'stochastic' if stochastic else 'greedy'}")
 
     latencies_ms = []
     groups = []
 
     # ---------- Evaluation loop ----------
 
+    state = create_initial_state(simulator)
+
     for _ in range(num_episodes):
 
-        state = create_initial_state(simulator)
-
-        lat_s = _execute_episode(
+        lat_s, terminal_state = _execute_episode(
             agent,
             simulator,
             state,
+            assignment_callback=assignment_callback,
         )
+
+        state = create_initial_state(simulator, terminal_state)
+
+        # Discard rollout experiences accumulated during stochastic evaluation.
+        if stochastic:
+            agent.buffer.clear()
 
         latencies_ms.append(lat_s * 1000.0)
 

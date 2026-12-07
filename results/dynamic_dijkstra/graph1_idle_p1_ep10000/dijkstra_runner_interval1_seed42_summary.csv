@@ -1,0 +1,2 @@
+episodes,mean_latency_ms,std_latency_ms,mean_tokens,aggregate_ms_per_token,mean_episode_ms_per_token,mean_solver_ms_per_request,mean_scheduler_ms_per_request,mean_latency_plus_scheduler_ms,mean_plans_per_request,mean_repartitions_after_initial,zero_token_requests
+10000,2435.452066553873,760.3946508271632,260.2365,9.358610596722109,9.369577457147543,42.804178436136866,52.049946189632465,2487.502012743505,6.3738,5.3738,0

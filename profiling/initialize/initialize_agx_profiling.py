@@ -403,7 +403,7 @@ def get_LLM_profiling_data():
         [0],        # BART 99
         [0],        # BART 100
     ]
-    numberOfEdgeDevice = 9
+    numberOfEdgeDevice = 24
     # -------------------------------
     # ⏱️ Edge execution times (ms)
     # -------------------------------

@@ -1,0 +1,2 @@
+episodes,certified_full_profile_requests,mean_latency_ms,std_latency_ms,mean_tokens,aggregate_ms_per_token,mean_episode_ms_per_token,mean_full_profile_optimal_ms,mean_solver_ms_per_request,mean_intervals,mean_expanded_states
+1,1,2827.4056743896117,0.0,252.0,11.219863787260364,11.219863787260364,3634.6342503896108,161.90704099426512,4.0,15178.0

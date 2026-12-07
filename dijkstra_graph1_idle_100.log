@@ -1,0 +1,7 @@
+[OK] Loaded 729 contention combinations
+[OK] Loaded 21447 contention samples (0.000s - 1393.443s)
+TD-Dijkstra | graph=graph1 | sampling=interval | interval=1.0s | bandwidth=trace
+Exact full-profile search; fixed assignment replay with simulator EOS; no beam/time rounding.
+Episode     1 | EOS latency=2827.41 ms | Full optimum=3634.63 ms | Tokens=252.0 | Intervals=4 | Solver=164.12 ms | Expanded=15,178
+Episode     2 | EOS latency=1533.59 ms | Full optimum=2314.76 ms | Tokens=251.0 | Intervals=3 | Solver=24.52 ms | Expanded=399
+Episode     3 | EOS latency=1697.01 ms | Full optimum=2849.06 ms | Tokens=241.0 | Intervals=3 | Solver=35.47 ms | Expanded=1,531

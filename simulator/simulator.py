@@ -340,7 +340,7 @@ class CloudEdgeSimulator:
         new_cloud_pending = max(effective_cloud_times)
 
         if isAllCloud:
-            key = (3, 3, 3)
+            key = (8, 8, 8)
             row = self.contention_map.get(key)
 
             if row is None:
@@ -546,6 +546,7 @@ class CloudEdgeSimulator:
 
         # Update cumulative time
         self.cumulative_time_seconds += completion_time_s
+        # if (self.layer_index % 10 == 0):
         # print(f"EOS1 {self.isEos1} and  EOS 2 {self.isEos2}, bandwidth is {bandwidth} MBps,  has total time {completion_time_s*1000} for level {self.layer_index} with bandwidth {current_state[0]}, and transmission time {(max_transmission_time*1000)}  and cloudlet computation {cloud_pending_ms},and idle time is {(actual_idle_time_s*1000)} and segment {current_state[2]} and assignment vector is {current_action}", )
         return completion_time_s
 

@@ -484,9 +484,9 @@ class CloudEdgeSimulator:
                         # Fallback: treat unknown as Llama
                         raw_i += 1
 
-        self.i = min(raw_i, 3)
-        self.j = min(raw_j, 3)
-        self.k = min(raw_k, 3)
+        self.i = min(raw_i, 8)
+        self.j = min(raw_j, 8)
+        self.k = min(raw_k, 8)
 
     # ========== TFT Integration ==========
 

@@ -102,7 +102,7 @@ class UnifiedPPOCOT:
         offload_loss_weight: float = 1.0,
         max_subgroup_size: Optional[int] = None,
         bw_max: float = 12.0,
-        cont_max: float = 45.0,
+        cont_max: float = 120.0,
         seed: int = 42,
     ):
         torch.manual_seed(seed)
