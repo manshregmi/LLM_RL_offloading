@@ -19,7 +19,7 @@ from plot_training_assignment import AssignmentRecorder, plot_history
 # ------------------------------------------------------------------ helpers
 
 IDLE_TRACE = os.path.join(
-    "simulator", "data", "contention_log_20261203_062427.csv"
+    "simulator", "data", "contention_log_20261215_131510.csv"
 )
 
 MOVING_TRACE = os.path.join(
@@ -31,6 +31,7 @@ def configure_simulator(
     simulator,
     contention_trace_path=None,
     checkpoint_path=None,
+    environment=None,
 ):
     """
     Load the contention trace and dynamically determine
@@ -52,7 +53,8 @@ def configure_simulator(
         == os.path.basename(IDLE_TRACE)
     )
 
-    environment = "idle" if idle else "moving"
+    if environment is None:
+        environment = "idle" if idle else "moving"
 
     # Generate checkpoint filename if not explicitly provided
     if checkpoint_path is None:
@@ -63,16 +65,46 @@ def configure_simulator(
     return checkpoint_path, contention_trace_path, environment
 
 
-def create_initial_state(simulator, previous_state=None):
-    """Carry environment observations across episodes, but reset graph context."""
-    if previous_state is None:
-        bandwidth = 12.0
-        cloud_contention = 0.0
-    else:
-        bandwidth = previous_state[0]
-        cloud_contention = previous_state[1]
+def create_initial_state(simulator):
+    """
+    Initialize each episode using actual trace bandwidth.
+    Previous cloudlet execution cost is zero because no
+    action has been executed yet.
+    """
 
-    return (bandwidth, cloud_contention, simulator.get_segment_tuple(0), None)
+    simulator.reset_layer_count()
+    simulator.reset_episode_time()
+
+    # Obtain actual environmental conditions
+    i, j, k, bandwidth_mbps = simulator.get_contention_at_time(
+        simulator.cumulative_time_seconds
+        + simulator.episode_offset
+    )
+
+    # Convert Mbps to MB/s
+    bandwidth = float(bandwidth_mbps) / 8.0
+
+    cloud_contention = 0.0
+    previous_assignment = None
+
+    segment = simulator.get_segment_tuple(0)
+
+    return (
+        bandwidth,
+        cloud_contention,
+        segment,
+        previous_assignment,
+    )
+
+
+def _respect_simulator_action_constraints(simulator, action_matrix):
+    """Use the simulator's unique legal action when a layer is constrained."""
+    possible_actions = simulator.get_possible_actions()
+    if not possible_actions:
+        raise RuntimeError("No legal action for the current layer")
+    if len(possible_actions) == 1:
+        return possible_actions[0].copy()
+    return action_matrix
 
 
 def _execute_episode(
@@ -80,8 +112,8 @@ def _execute_episode(
     simulator,
     initial_state,
     assignment_callback=None,
-) -> tuple:
-    """Run one full episode. Return (total_latency_s, terminal_state)."""
+) -> float:
+    """Run one full episode. Returns total_latency_s."""
 
     plan = agent.start_episode(initial_state)
     total_latency_s = 0.0
@@ -100,6 +132,8 @@ def _execute_episode(
             action_matrix = np.zeros((n, 2), dtype=int)
             action_matrix[:, 0] = layer
             action_matrix[:, 1] = plan.whole_action
+            # Apply the simulator constraint before logging, latency and state update.
+            action_matrix = _respect_simulator_action_constraints(simulator, action_matrix)
             if assignment_callback is not None:
                 assignment_callback(layer, action_matrix.copy())
 
@@ -133,7 +167,7 @@ def _execute_episode(
 
         agent.finish_episode(total_latency_s)
 
-        return total_latency_s, state
+        return total_latency_s
 
     # ---------- Partitioned path ----------
 
@@ -202,6 +236,8 @@ def _execute_episode(
                     break
 
         # Record committed assignments for the partitioned path
+        # Apply the simulator constraint before logging, latency and state update.
+        action_matrix = _respect_simulator_action_constraints(simulator, action_matrix)
         if assignment_callback is not None:
             assignment_callback(layer, action_matrix.copy())
 
@@ -268,7 +304,7 @@ def _execute_episode(
     # Record episode-level latency
     agent.finish_episode(total_latency_s)
 
-    return total_latency_s, state
+    return total_latency_s
 
 
 # ------------------------------------------------------------------ training
@@ -285,6 +321,7 @@ def train_ppo_cot(
     contention_trace_path: str = None,
     record_assignments: bool = True,
     resume: bool = True,
+    environment: str = None,
 ):
     """
     Mirrors run_a2c.train_a2c_agent's signature + return shape:
@@ -309,6 +346,7 @@ def train_ppo_cot(
             simulator=simulator,
             contention_trace_path=contention_trace_path,
             checkpoint_path=checkpoint_path,
+            environment=environment,
         )
     )
 
@@ -371,16 +409,16 @@ def train_ppo_cot(
 
     # ---------- Training loop ----------
 
-    initial_state = create_initial_state(simulator)
-
     for episode in range(episodes):
 
         if assignment_recorder is not None:
             assignment_recorder.begin_episode()
 
+        initial_state = create_initial_state(simulator)
+
         t0 = time.time()
 
-        total_latency_s, terminal_state = _execute_episode(
+        total_latency_s = _execute_episode(
             agent,
             simulator,
             initial_state,
@@ -390,16 +428,6 @@ def train_ppo_cot(
         )
 
         overhead_s = time.time() - t0
-
-        # Preserve the final environment observations for the next episode.
-        next_initial_state = create_initial_state(simulator, terminal_state)
-        # if verbose and (episode < 10 or episode % print_interval == 0):
-        #     print(
-        #         f"Episode {episode + 1:5d} | "
-        #         f"BW: {initial_state[0]:.4f} -> {next_initial_state[0]:.4f} MB/s | "
-        #         f"Contention: {initial_state[1]:.4f} -> {next_initial_state[1]:.4f}"
-        #     )
-        initial_state = next_initial_state
 
         if assignment_recorder is not None:
             assignment_recorder.end_episode()
@@ -567,18 +595,16 @@ def evaluate_ppo_cot(
 
     # ---------- Evaluation loop ----------
 
-    state = create_initial_state(simulator)
-
     for _ in range(num_episodes):
 
-        lat_s, terminal_state = _execute_episode(
+        state = create_initial_state(simulator)
+
+        lat_s = _execute_episode(
             agent,
             simulator,
             state,
             assignment_callback=assignment_callback,
         )
-
-        state = create_initial_state(simulator, terminal_state)
 
         # Discard rollout experiences accumulated during stochastic evaluation.
         if stochastic:

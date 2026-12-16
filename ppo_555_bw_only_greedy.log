@@ -1,0 +1,13 @@
+[OK] Loaded 343 contention combinations
+[OK] Loaded 3268 contention samples (0.000s - 924.690s)
+================================================================================
+EVALUATING: Unified PPO-COT
+================================================================================
+Graph:             graph1
+Environment:       moving
+Contention trace:  simulator/data/contention_log_20261215_153925.csv
+Checkpoint path:   unified_ppo_cot_graph1_555_bw_only.pt
+Episodes:          2000
+================================================================================
+[UnifiedPPOCOT] Loaded from unified_ppo_cot_graph1_555_bw_only.pt (episodes=10000, best=1413.6ms)
+Action selection: greedy

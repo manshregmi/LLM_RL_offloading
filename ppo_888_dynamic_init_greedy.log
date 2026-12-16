@@ -1,0 +1,34 @@
+[OK] Loaded 729 contention combinations
+[OK] Loaded 3449 contention samples (0.000s - 1243.333s)
+================================================================================
+EVALUATING: Unified PPO-COT
+================================================================================
+Graph:             graph1
+Environment:       idle
+Contention trace:  simulator/data/contention_log_20261215_131510.csv
+Checkpoint path:   unified_ppo_cot_graph1_888_dynamic_init.pt
+Episodes:          2000
+================================================================================
+[UnifiedPPOCOT] Loaded from unified_ppo_cot_graph1_888_dynamic_init.pt (episodes=10000, best=1343.1ms)
+Action selection: greedy
+
+================================================================================
+CORRECTED RL-COT EVALUATION (888)
+================================================================================
+Episodes:              2000
+Mean latency:          8872.9598 ms
+Std latency:           1358.5741 ms
+Mean generated tokens: 260.2375
+Mean groups:           35.0000
+--------------------------------------------------------------------------------
+TIME PER TOKEN
+--------------------------------------------------------------------------------
+Mean time/token:       34.1012 ms
+Std time/token:        4.5031 ms
+Min time/token:        5.6159 ms
+Max time/token:        130.0636 ms
+Median time/token:     34.0293 ms
+P95 time/token:        36.8468 ms
+Global time/token:     34.0956 ms
+================================================================================
+Results saved to: ppo_888_dynamic_init_greedy_token_stats.csv

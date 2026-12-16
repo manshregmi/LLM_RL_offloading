@@ -246,6 +246,7 @@ def get_LLM_profiling_data():
         [0],        # LLAMA 3 (1B) 141
         [0],        # LLAMA 3 (1B) 142
         [0],        # LLAMA 3 (1B) 143
+        [0],        # LLAMA 3 (1B) 144
         [0],        # LLAMA 3 (1B) 145
         [0],        # LLAMA 3 (1B) 146
         [0],        # LLAMA 3 (1B) 147
@@ -408,7 +409,7 @@ def get_LLM_profiling_data():
     # ⏱️ Edge execution times (ms)
     # -------------------------------
     node_edge_times = {
-    (0,0): 536, #YOLOS
+    (0,0): 71.16, #YOLOS
     (0,1): 43.155778,
     (1,0): 42.826146,
     (2,0): 42.965921,

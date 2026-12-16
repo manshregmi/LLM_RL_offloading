@@ -75,7 +75,7 @@ def run_scheduler(profiling_data: ProfilingData, episodes=10, max_steps=5000, sc
     # Initialize simulator
     simulator = CloudEdgeSimulator(profiling_data)
 
-    contention_trace_path = os.path.join("simulator","data","contention_log_20260823_152331.csv")
+    contention_trace_path = os.path.join("simulator","data","contention_log_20261215_151129.csv")
     simulator.load_contention_trace(contention_trace_path)
     
     # Reset episode time for each run
@@ -247,11 +247,11 @@ def run_random_scheduler(profiling_data: ProfilingData, episodes=10, max_steps=2
 if __name__ == "__main__":
     # Load profiling data
     #profiling_data = ProfilingData(...)  # Load your profiling data
-    #profiling_data = get_LLM_profiling_data()
-    profiling_data = get_graph3()
+    profiling_data = get_LLM_profiling_data()
+    #profiling_data = get_graph3()
     # Run different schedulers
     
-    #avg_latency, avg_reward, misses = run_scheduler(profiling_data, episodes=1000, scheduler_type='random')
+    avg_latency, avg_reward, misses = run_scheduler(profiling_data, episodes=1000, scheduler_type='random')
     #avg_latency, avg_reward, misses = run_scheduler(profiling_data, episodes=1000, scheduler_type='all_edge')
     #avg_latency, avg_reward, misses = run_scheduler(profiling_data, episodes=2000, scheduler_type='all_cloud')
     #avg_latency, avg_reward, misses = run_scheduler(profiling_data, episodes=2000, scheduler_type='half_edge')

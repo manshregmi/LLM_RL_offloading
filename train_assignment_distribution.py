@@ -16,6 +16,8 @@ def main():
     parser.add_argument('--pipelines', type=int, default=1)
     parser.add_argument('--batch_episodes', type=int, default=8)
     parser.add_argument('--checkpoint_path', default=None)
+    parser.add_argument('--contention_trace_path', '--contention-trace-path', default=None,
+                        help='Explicit CSV path for a newly generated contention trace')
     args = parser.parse_args()
     if min(args.episodes, args.pipelines, args.batch_episodes) < 1:
         parser.error('Episode, pipeline and batch counts must be positive.')
@@ -25,7 +27,9 @@ def main():
     if Path(checkpoint).exists():
         parser.error(f'Checkpoint already exists: {checkpoint}. Choose a new --checkpoint_path for fresh training.')
     loader = {'graph1': get_LLM_profiling_data, 'graph2': get_graph2, 'graph3': get_graph3}[args.graph]
-    trace = IDLE_TRACE if args.environment == 'idle' else MOVING_TRACE
+    trace = args.contention_trace_path or (IDLE_TRACE if args.environment == 'idle' else MOVING_TRACE)
+    if not Path(trace).is_file():
+        parser.error(f'Contention trace not found: {trace}')
     train_ppo_cot(
         profiling_data=loader(),
         episodes=args.episodes,
@@ -35,6 +39,7 @@ def main():
         contention_trace_path=trace,
         record_assignments=True,
         resume=False,
+        environment=args.environment,
     )
 
 

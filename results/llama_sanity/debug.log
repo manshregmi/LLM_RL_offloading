@@ -1,0 +1,538 @@
+
+Graph segment mapping:
+YOLOS       : 1 nodes
+LLAMA 1     : 100 nodes
+LLAMA 2     : 200 nodes
+BART        : 99 nodes
+[OK] Loaded 729 contention combinations
+[OK] Loaded 21447 contention samples (0.000s - 1393.443s)
+================================================================================
+EVALUATING: Unified PPO-COT
+================================================================================
+Graph:             graph1
+Environment:       idle
+Contention trace:  simulator/data/contention_log_20261203_062427.csv
+Checkpoint path:   ./unified_ppo_cot_graph1_idle_training_dist_p1.pt
+Episodes:          100
+================================================================================
+[UnifiedPPOCOT] Loaded from ./unified_ppo_cot_graph1_idle_training_dist_p1.pt (episodes=10000, best=1303.0ms)
+Action selection: stochastic
+/Users/ayushmarasini/Downloads/LLM/LLM_RL_offloading/models/unified_ppo_cot_v1.py:317: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:821.)
+  logp = float(dist.log_prob(torch.tensor(a)))
+[DEBUG] LLaMA graph node counts: {1: 100, 2: 200}
+[PLACE] ep=1 LLAMA_1 pos=1 layer=0 START->CLOUD bw=12.0 MB/s state_cont=0.0 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=76.8 ms layer_total=86.424352 ms
+[TX] ep=1 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=12.0 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=76.8 ms
+[TX] ep=1 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=12.0 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=76.8 ms
+[PLACE] ep=1 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.3375 MB/s state_cont=6.190112 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=1 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.3375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=2 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.3375 MB/s state_cont=2.152448 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=125.6013628620102 ms layer_total=131.9257148620102 ms
+[TX] ep=2 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.3375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=125.6013628620102 ms
+[TX] ep=2 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.3375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=125.6013628620102 ms
+[PLACE] ep=2 LLAMA_2 pos=1 layer=100 START->CLOUD bw=6.975 MB/s state_cont=6.227936 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=2 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=6.975 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=3 LLAMA_1 pos=1 layer=0 START->CLOUD bw=6.975 MB/s state_cont=2.113408 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=132.1290322580645 ms layer_total=145.57338425806452 ms
+[TX] ep=3 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=6.975 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=132.1290322580645 ms
+[TX] ep=3 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=6.975 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=132.1290322580645 ms
+[PLACE] ep=3 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.575 MB/s state_cont=13.267071999999999 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=3 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.575 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=4 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.5375 MB/s state_cont=6.6918560000000005 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=96.62909567496723 ms layer_total=113.32344767496723 ms
+[TX] ep=4 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=9.5375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=96.62909567496723 ms
+[TX] ep=4 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.5375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=96.62909567496723 ms
+[PLACE] ep=4 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.6125 MB/s state_cont=23.574175999999998 pending=27.894768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=32.394768 ms
+[TX] ep=4 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.6125 MB/s pending=27.894768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=5 LLAMA_1 pos=1 layer=0 START->CLOUD bw=10.225 MB/s state_cont=2.140352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=90.1320293398533 ms layer_total=99.7563813398533 ms
+[TX] ep=5 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=10.225 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=90.1320293398533 ms
+[TX] ep=5 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=10.225 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=90.1320293398533 ms
+[PLACE] ep=5 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.025 MB/s state_cont=6.175328 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=5 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.025 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=6 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.025 MB/s state_cont=9.612960000000001 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=304.6611570247934 ms layer_total=375.8211570247934 ms
+[TX] ep=6 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.025 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=304.6611570247934 ms
+[PLACE] ep=6 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.5 MB/s state_cont=9.512608 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=6 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.5 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=7 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.5 MB/s state_cont=2.142272 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=263.31428571428575 ms layer_total=334.4742857142857 ms
+[TX] ep=7 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.5 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=263.31428571428575 ms
+[PLACE] ep=7 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.7375 MB/s state_cont=6.227936 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=7 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.7375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=8 LLAMA_1 pos=1 layer=0 START->CLOUD bw=5.7375 MB/s state_cont=2.090848 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=160.62745098039215 ms layer_total=166.95180298039216 ms
+[TX] ep=8 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=5.7375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=160.62745098039215 ms
+[TX] ep=8 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=5.7375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=160.62745098039215 ms
+[PLACE] ep=8 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.6875 MB/s state_cont=6.202368 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=8 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.6875 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=9 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.6875 MB/s state_cont=4.191856 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=106.08345323741007 ms layer_total=115.70780523741007 ms
+[TX] ep=9 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.6875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=106.08345323741007 ms
+[TX] ep=9 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.6875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=106.08345323741007 ms
+[PLACE] ep=9 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.625 MB/s state_cont=6.215488 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=9 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.625 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=10 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.125 MB/s state_cont=2.168544 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=113.4276923076923 ms layer_total=126.8720443076923 ms
+[TX] ep=10 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[TX] ep=10 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[PLACE] ep=10 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8875 MB/s state_cont=13.332608 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=10 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8875 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=11 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8875 MB/s state_cont=2.149184 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=103.69620253164558 ms layer_total=117.14055453164556 ms
+[TX] ep=11 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8875 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=103.69620253164558 ms
+[TX] ep=11 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8875 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=103.69620253164558 ms
+[PLACE] ep=11 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.3875 MB/s state_cont=13.316096 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=11 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.3875 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=12 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.3875 MB/s state_cont=4.210352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=272.05904059040586 ms layer_total=281.68339259040584 ms
+[TX] ep=12 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.3875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=272.05904059040586 ms
+[TX] ep=12 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.3875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=272.05904059040586 ms
+[PLACE] ep=12 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.15 MB/s state_cont=6.17984 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=12 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.15 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=13 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.15 MB/s state_cont=2.13296 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=113.079754601227 ms layer_total=122.704106601227 ms
+[TX] ep=13 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.15 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=113.079754601227 ms
+[TX] ep=13 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.15 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=113.079754601227 ms
+[PLACE] ep=13 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.475 MB/s state_cont=6.227936 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=13 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.475 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=14 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.475 MB/s state_cont=2.166784 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=265.2086330935252 ms layer_total=274.83298509352517 ms
+[TX] ep=14 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.475 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=265.2086330935252 ms
+[TX] ep=14 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.475 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=265.2086330935252 ms
+[PLACE] ep=14 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4625 MB/s state_cont=6.196096 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=14 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4625 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=15 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4625 MB/s state_cont=2.140352 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=108.90398818316099 ms layer_total=122.34834018316099 ms
+[TX] ep=15 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4625 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=108.90398818316099 ms
+[TX] ep=15 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4625 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=108.90398818316099 ms
+[PLACE] ep=15 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4375 MB/s state_cont=9.496096 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=15 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4375 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=16 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4375 MB/s state_cont=2.147104 pending=20.574352 ms profile_size_raw=0.00390625 layer_tx=109.22666666666666 ms layer_total=129.80101866666666 ms
+[TX] ep=16 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4375 MB/s pending=20.574352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[TX] ep=16 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4375 MB/s pending=20.574352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[PLACE] ep=16 LLAMA_2 pos=1 layer=100 START->CLOUD bw=4.6125 MB/s state_cont=6.147072 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=16 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=4.6125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=17 LLAMA_1 pos=1 layer=0 START->CLOUD bw=4.6125 MB/s state_cont=2.149184 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=199.8048780487805 ms layer_total=270.9648780487805 ms
+[TX] ep=17 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=4.6125 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=199.8048780487805 ms
+[PLACE] ep=17 LLAMA_2 pos=1 layer=100 START->CLOUD bw=2.3625 MB/s state_cont=6.17984 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=17 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=2.3625 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=18 LLAMA_1 pos=1 layer=0 START->CLOUD bw=2.3625 MB/s state_cont=9.626304000000001 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=390.09523809523813 ms layer_total=403.5395900952381 ms
+[TX] ep=18 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=2.3625 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=390.09523809523813 ms
+[TX] ep=18 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=2.3625 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=390.09523809523813 ms
+[PLACE] ep=18 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.0 MB/s state_cont=9.502368 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=18 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.0 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=19 LLAMA_1 pos=1 layer=0 START->CLOUD bw=5.0 MB/s state_cont=6.747056000000001 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=184.32 ms layer_total=197.76435199999997 ms
+[TX] ep=19 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=5.0 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=184.32 ms
+[TX] ep=19 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=5.0 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=184.32 ms
+[PLACE] ep=19 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8375 MB/s state_cont=16.564176 pending=16.674768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=21.174768 ms
+[TX] ep=19 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8375 MB/s pending=16.674768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=20 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4375 MB/s state_cont=2.168544 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=109.22666666666666 ms layer_total=115.55101866666668 ms
+[TX] ep=20 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[TX] ep=20 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[PLACE] ep=20 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.0375 MB/s state_cont=6.202368 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=20 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.0375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=21 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.0375 MB/s state_cont=2.13296 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=303.4074074074074 ms layer_total=309.73175940740737 ms
+[TX] ep=21 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.0375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=303.4074074074074 ms
+[TX] ep=21 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.0375 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=303.4074074074074 ms
+[PLACE] ep=21 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4 MB/s state_cont=6.177664 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=21 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=22 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4 MB/s state_cont=4.22968 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=109.71428571428571 ms layer_total=119.33863771428571 ms
+[TX] ep=22 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=109.71428571428571 ms
+[TX] ep=22 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=109.71428571428571 ms
+[PLACE] ep=22 LLAMA_2 pos=1 layer=100 START->CLOUD bw=1.6875 MB/s state_cont=13.265984 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=22 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=1.6875 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=23 LLAMA_1 pos=1 layer=0 START->CLOUD bw=0.6875 MB/s state_cont=4.222448 pending=27.914352 ms profile_size_raw=0.00390625 layer_tx=1340.509090909091 ms layer_total=1368.423442909091 ms
+[TX] ep=23 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=0.6875 MB/s pending=27.914352 ms size_raw=0.9216 getter=get_input_size tx=1340.509090909091 ms
+[TX] ep=23 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=0.6875 MB/s pending=27.914352 ms size_raw=0.9216 getter=get_input_size tx=1340.509090909091 ms
+[PLACE] ep=23 LLAMA_2 pos=1 layer=100 START->CLOUD bw=1.45 MB/s state_cont=9.447071999999999 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=23 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=1.45 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=24 LLAMA_1 pos=1 layer=0 START->CLOUD bw=1.45 MB/s state_cont=2.13296 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=635.5862068965517 ms layer_total=649.0305588965518 ms
+[TX] ep=24 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=1.45 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=635.5862068965517 ms
+[TX] ep=24 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=1.45 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=635.5862068965517 ms
+[PLACE] ep=24 LLAMA_2 pos=1 layer=100 START->CLOUD bw=12.0375 MB/s state_cont=6.190048 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=24 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=12.0375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=25 LLAMA_1 pos=1 layer=0 START->CLOUD bw=12.0375 MB/s state_cont=2.147104 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=76.56074766355141 ms layer_total=86.18509966355141 ms
+[TX] ep=25 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=12.0375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=76.56074766355141 ms
+[TX] ep=25 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=12.0375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=76.56074766355141 ms
+[PLACE] ep=25 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.6125 MB/s state_cont=6.184128 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=25 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.6125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=26 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.6125 MB/s state_cont=2.10432 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=255.11418685121106 ms layer_total=268.55853885121104 ms
+[TX] ep=26 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.6125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=255.11418685121106 ms
+[TX] ep=26 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.6125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=255.11418685121106 ms
+[PLACE] ep=26 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.375 MB/s state_cont=9.471648 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=26 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.375 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=27 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.375 MB/s state_cont=4.278544 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=124.96271186440677 ms layer_total=134.5870638644068 ms
+[TX] ep=27 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=124.96271186440677 ms
+[TX] ep=27 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=124.96271186440677 ms
+[PLACE] ep=27 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.375 MB/s state_cont=6.686064 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=27 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=28 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8375 MB/s state_cont=12.423648 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=104.28288543140029 ms layer_total=113.90723743140029 ms
+[TX] ep=28 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=104.28288543140029 ms
+[TX] ep=28 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=104.28288543140029 ms
+[PLACE] ep=28 LLAMA_2 pos=1 layer=100 START->CLOUD bw=12.5 MB/s state_cont=6.194176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=28 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=12.5 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=29 LLAMA_1 pos=1 layer=0 START->CLOUD bw=12.5 MB/s state_cont=4.184848 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=73.72800000000001 ms layer_total=83.35235200000001 ms
+[TX] ep=29 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=12.5 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=73.72800000000001 ms
+[TX] ep=29 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=12.5 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=73.72800000000001 ms
+[PLACE] ep=29 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.3875 MB/s state_cont=9.597856 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=29 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.3875 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=30 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.3875 MB/s state_cont=2.148416 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=98.17310252996006 ms layer_total=169.33310252996006 ms
+[TX] ep=30 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.3875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=98.17310252996006 ms
+[PLACE] ep=30 LLAMA_2 pos=1 layer=100 START->CLOUD bw=12.725 MB/s state_cont=9.515488 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=30 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=12.725 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=31 LLAMA_1 pos=1 layer=0 START->CLOUD bw=10.2 MB/s state_cont=4.195824 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=90.3529411764706 ms layer_total=99.9772931764706 ms
+[TX] ep=31 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=10.2 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=90.3529411764706 ms
+[TX] ep=31 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=10.2 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=90.3529411764706 ms
+[PLACE] ep=31 LLAMA_2 pos=1 layer=100 START->CLOUD bw=6.225 MB/s state_cont=6.196096 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=31 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=6.225 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=32 LLAMA_1 pos=1 layer=0 START->CLOUD bw=6.225 MB/s state_cont=2.152448 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=148.04819277108433 ms layer_total=154.37254477108434 ms
+[TX] ep=32 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=6.225 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=148.04819277108433 ms
+[TX] ep=32 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=6.225 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=148.04819277108433 ms
+[PLACE] ep=32 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.575 MB/s state_cont=9.527936 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=32 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.575 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=33 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.575 MB/s state_cont=4.160848 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=121.66336633663366 ms layer_total=131.28771833663367 ms
+[TX] ep=33 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=121.66336633663366 ms
+[TX] ep=33 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=121.66336633663366 ms
+[PLACE] ep=33 LLAMA_2 pos=1 layer=100 START->CLOUD bw=4.15 MB/s state_cont=9.515488 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=33 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=4.15 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=34 LLAMA_1 pos=1 layer=0 START->CLOUD bw=4.15 MB/s state_cont=2.372608 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=222.07228915662648 ms layer_total=231.69664115662647 ms
+[TX] ep=34 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=4.15 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=222.07228915662648 ms
+[TX] ep=34 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=4.15 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=222.07228915662648 ms
+[PLACE] ep=34 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4125 MB/s state_cont=6.171648 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=34 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=35 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4125 MB/s state_cont=2.149184 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=109.55126300148589 ms layer_total=122.9956150014859 ms
+[TX] ep=35 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=109.55126300148589 ms
+[TX] ep=35 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=109.55126300148589 ms
+[PLACE] ep=35 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.7125 MB/s state_cont=6.26176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=35 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.7125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=36 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.7125 MB/s state_cont=2.121856 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=105.77905308464848 ms layer_total=115.40340508464848 ms
+[TX] ep=36 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.7125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=105.77905308464848 ms
+[TX] ep=36 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.7125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=105.77905308464848 ms
+[PLACE] ep=36 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.775 MB/s state_cont=9.496096 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=36 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.775 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=37 LLAMA_1 pos=1 layer=0 START->CLOUD bw=5.4125 MB/s state_cont=12.216784 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=170.27251732101618 ms layer_total=179.89686932101617 ms
+[TX] ep=37 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=5.4125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=170.27251732101618 ms
+[TX] ep=37 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=5.4125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=170.27251732101618 ms
+[PLACE] ep=37 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.95 MB/s state_cont=13.310048 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=37 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.95 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=38 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.95 MB/s state_cont=2.125088 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=115.9245283018868 ms layer_total=132.61888030188678 ms
+[TX] ep=38 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.95 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=115.9245283018868 ms
+[TX] ep=38 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.95 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=115.9245283018868 ms
+[PLACE] ep=38 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.7125 MB/s state_cont=16.572367999999997 pending=17.484768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=21.984768 ms
+[TX] ep=38 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.7125 MB/s pending=17.484768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=39 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.3625 MB/s state_cont=4.247056 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=110.20627802690582 ms layer_total=116.53063002690583 ms
+[TX] ep=39 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.3625 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=110.20627802690582 ms
+[TX] ep=39 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.3625 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=110.20627802690582 ms
+[PLACE] ep=39 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.85 MB/s state_cont=6.171648 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=39 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.85 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=40 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.85 MB/s state_cont=2.146304 pending=42.884352 ms profile_size_raw=0.00390625 layer_tx=239.37662337662334 ms layer_total=282.2609753766234 ms
+[TX] ep=40 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.85 MB/s pending=42.884352 ms size_raw=0.9216 getter=get_input_size tx=239.37662337662334 ms
+[TX] ep=40 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.85 MB/s pending=42.884352 ms size_raw=0.9216 getter=get_input_size tx=239.37662337662334 ms
+[PLACE] ep=40 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.5375 MB/s state_cont=20.437008 pending=20.554768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=25.054768 ms
+[TX] ep=40 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.5375 MB/s pending=20.554768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=41 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.5375 MB/s state_cont=2.152448 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=107.94729136163983 ms layer_total=117.57164336163983 ms
+[TX] ep=41 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.5375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=107.94729136163983 ms
+[TX] ep=41 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.5375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=107.94729136163983 ms
+[PLACE] ep=41 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.225 MB/s state_cont=9.471648 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=41 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.225 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=42 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.502403672820643 MB/s state_cont=4.195088 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=108.39287752780413 ms layer_total=118.01722952780413 ms
+[TX] ep=42 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.502403672820643 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=108.39287752780413 ms
+[TX] ep=42 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.502403672820643 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=108.39287752780413 ms
+[PLACE] ep=42 LLAMA_2 pos=1 layer=100 START->CLOUD bw=12.5 MB/s state_cont=6.297856 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=42 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=12.5 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=43 LLAMA_1 pos=1 layer=0 START->CLOUD bw=12.5 MB/s state_cont=2.140352 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=73.72800000000001 ms layer_total=90.422352 ms
+[TX] ep=43 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=12.5 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=73.72800000000001 ms
+[TX] ep=43 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=12.5 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=73.72800000000001 ms
+[PLACE] ep=43 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.25 MB/s state_cont=6.17696 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=43 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.25 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=44 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.275 MB/s state_cont=2.128896 pending=6.814352 ms profile_size_raw=0.00390625 layer_tx=99.36388140161723 ms layer_total=106.17823340161723 ms
+[TX] ep=44 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=9.275 MB/s pending=6.814352 ms size_raw=0.9216 getter=get_input_size tx=99.36388140161723 ms
+[TX] ep=44 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.275 MB/s pending=6.814352 ms size_raw=0.9216 getter=get_input_size tx=99.36388140161723 ms
+[PLACE] ep=44 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4375 MB/s state_cont=13.295328000000001 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=44 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4375 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=45 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4375 MB/s state_cont=9.65264 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=109.22666666666666 ms layer_total=118.85101866666668 ms
+[TX] ep=45 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[TX] ep=45 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=109.22666666666666 ms
+[PLACE] ep=45 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.3375 MB/s state_cont=13.622368 pending=13.724768000000001 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=18.224768 ms
+[TX] ep=45 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.3375 MB/s pending=13.724768000000001 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=46 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.475 MB/s state_cont=4.219184 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=108.7433628318584 ms layer_total=118.36771483185841 ms
+[TX] ep=46 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.475 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=108.7433628318584 ms
+[TX] ep=46 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.475 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=108.7433628318584 ms
+[PLACE] ep=46 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.275 MB/s state_cont=9.490048 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=46 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.275 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=47 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.275 MB/s state_cont=4.210352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=111.37160120845921 ms layer_total=120.99595320845921 ms
+[TX] ep=47 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.275 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=111.37160120845921 ms
+[TX] ep=47 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.275 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=111.37160120845921 ms
+[PLACE] ep=47 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.275 MB/s state_cont=9.597856 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=47 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.275 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=48 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.275 MB/s state_cont=2.13296 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=111.37160120845921 ms layer_total=117.69595320845922 ms
+[TX] ep=48 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.275 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=111.37160120845921 ms
+[TX] ep=48 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.275 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=111.37160120845921 ms
+[PLACE] ep=48 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.2125 MB/s state_cont=6.194176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=48 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.2125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=49 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.2125 MB/s state_cont=4.224848 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=112.21917808219177 ms layer_total=125.66353008219178 ms
+[TX] ep=49 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.2125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=112.21917808219177 ms
+[TX] ep=49 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.2125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=112.21917808219177 ms
+[PLACE] ep=49 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8625 MB/s state_cont=6.194176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=49 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8625 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=50 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8625 MB/s state_cont=2.149184 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=103.98871650211565 ms layer_total=113.61306850211565 ms
+[TX] ep=50 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8625 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=103.98871650211565 ms
+[TX] ep=50 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8625 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=103.98871650211565 ms
+[PLACE] ep=50 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.525 MB/s state_cont=6.215488 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=50 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.525 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=51 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.525 MB/s state_cont=2.102272 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=108.10557184750732 ms layer_total=114.42992384750733 ms
+[TX] ep=51 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.525 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=108.10557184750732 ms
+[TX] ep=51 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.525 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=108.10557184750732 ms
+[PLACE] ep=51 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.6375 MB/s state_cont=9.502368 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=51 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.6375 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=52 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.6375 MB/s state_cont=4.193968 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=106.6975397973951 ms layer_total=120.14189179739509 ms
+[TX] ep=52 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.6375 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=106.6975397973951 ms
+[TX] ep=52 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.6375 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=106.6975397973951 ms
+[PLACE] ep=52 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.525 MB/s state_cont=9.490048 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=52 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.525 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=53 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.525 MB/s state_cont=4.222448 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=108.10557184750732 ms layer_total=114.42992384750733 ms
+[TX] ep=53 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.525 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=108.10557184750732 ms
+[TX] ep=53 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.525 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=108.10557184750732 ms
+[PLACE] ep=53 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.125 MB/s state_cont=6.26176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=53 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=54 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.125 MB/s state_cont=2.134016 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=113.4276923076923 ms layer_total=123.0520443076923 ms
+[TX] ep=54 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[TX] ep=54 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[PLACE] ep=54 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.2375 MB/s state_cont=6.215488 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=54 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.2375 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=55 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.95 MB/s state_cont=4.219184 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=115.9245283018868 ms layer_total=132.61888030188678 ms
+[TX] ep=55 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.95 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=115.9245283018868 ms
+[TX] ep=55 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.95 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=115.9245283018868 ms
+[PLACE] ep=55 LLAMA_2 pos=1 layer=100 START->CLOUD bw=3.5 MB/s state_cont=6.147072 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=55 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=3.5 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=56 LLAMA_1 pos=1 layer=0 START->CLOUD bw=5.875 MB/s state_cont=2.149184 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=156.86808510638298 ms layer_total=163.19243710638298 ms
+[TX] ep=56 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=5.875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=156.86808510638298 ms
+[TX] ep=56 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=5.875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=156.86808510638298 ms
+[PLACE] ep=56 LLAMA_2 pos=1 layer=100 START->CLOUD bw=10.9125 MB/s state_cont=6.190112 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=56 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=10.9125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=57 LLAMA_1 pos=1 layer=0 START->CLOUD bw=10.9125 MB/s state_cont=2.148416 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=84.45360824742268 ms layer_total=90.77796024742268 ms
+[TX] ep=57 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=10.9125 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=84.45360824742268 ms
+[TX] ep=57 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=10.9125 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=84.45360824742268 ms
+[PLACE] ep=57 LLAMA_2 pos=1 layer=100 START->CLOUD bw=2.275 MB/s state_cont=6.164192 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=57 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=2.275 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=58 LLAMA_1 pos=1 layer=0 START->CLOUD bw=2.275 MB/s state_cont=2.113408 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=405.09890109890114 ms layer_total=411.4232530989011 ms
+[TX] ep=58 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=2.275 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=405.09890109890114 ms
+[TX] ep=58 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=2.275 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=405.09890109890114 ms
+[PLACE] ep=58 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4 MB/s state_cont=13.335488 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=58 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=59 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.6875 MB/s state_cont=4.198672 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=106.08345323741007 ms layer_total=115.70780523741007 ms
+[TX] ep=59 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.6875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=106.08345323741007 ms
+[TX] ep=59 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.6875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=106.08345323741007 ms
+[PLACE] ep=59 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.625 MB/s state_cont=13.291648 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=59 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.625 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=60 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.625 MB/s state_cont=4.211824 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=106.85217391304347 ms layer_total=178.01217391304348 ms
+[TX] ep=60 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.625 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=106.85217391304347 ms
+[PLACE] ep=60 LLAMA_2 pos=1 layer=100 START->CLOUD bw=0.5875 MB/s state_cont=9.496096 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=6.648936170212766 ms layer_total=16.253704170212764 ms
+[TX] ep=60 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=0.5875 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=6.648936170212766 ms
+[PLACE] ep=61 LLAMA_1 pos=1 layer=0 START->CLOUD bw=0.125 MB/s state_cont=9.605088 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=7372.8 ms layer_total=7386.244352 ms
+[TX] ep=61 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=0.125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=7372.8 ms
+[TX] ep=61 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=0.125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=7372.8 ms
+[PLACE] ep=61 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.725 MB/s state_cont=6.17696 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=61 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.725 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=62 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.725 MB/s state_cont=2.147104 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=105.62750716332378 ms layer_total=122.32185916332378 ms
+[TX] ep=62 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.725 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=105.62750716332378 ms
+[TX] ep=62 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.725 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=105.62750716332378 ms
+[PLACE] ep=62 LLAMA_2 pos=1 layer=100 START->CLOUD bw=1.0375 MB/s state_cont=9.471648 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=62 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=1.0375 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=63 LLAMA_1 pos=1 layer=0 START->CLOUD bw=1.0375 MB/s state_cont=6.710352 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=888.2891566265059 ms layer_total=904.9835086265059 ms
+[TX] ep=63 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=1.0375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=888.2891566265059 ms
+[TX] ep=63 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=1.0375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=888.2891566265059 ms
+[PLACE] ep=63 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.725 MB/s state_cont=16.572367999999997 pending=16.674768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=21.174768 ms
+[TX] ep=63 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.725 MB/s pending=16.674768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=64 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.725 MB/s state_cont=6.710352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=105.62750716332378 ms layer_total=115.25185916332379 ms
+[TX] ep=64 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.725 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=105.62750716332378 ms
+[TX] ep=64 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.725 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=105.62750716332378 ms
+[PLACE] ep=64 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.9125 MB/s state_cont=13.277312 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=64 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.9125 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=65 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.9125 MB/s state_cont=2.114848 pending=36.004352 ms profile_size_raw=0.00390625 layer_tx=116.4739336492891 ms layer_total=152.4782856492891 ms
+[TX] ep=65 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.9125 MB/s pending=36.004352 ms size_raw=0.9216 getter=get_input_size tx=116.4739336492891 ms
+[TX] ep=65 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.9125 MB/s pending=36.004352 ms size_raw=0.9216 getter=get_input_size tx=116.4739336492891 ms
+[PLACE] ep=65 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.3625 MB/s state_cont=9.56176 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=65 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.3625 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=66 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.375 MB/s state_cont=2.121856 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=124.96271186440677 ms layer_total=134.5870638644068 ms
+[TX] ep=66 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=124.96271186440677 ms
+[TX] ep=66 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=124.96271186440677 ms
+[PLACE] ep=66 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8125 MB/s state_cont=6.202368 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=66 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8125 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=67 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8125 MB/s state_cont=2.147104 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=104.57872340425533 ms layer_total=118.02307540425532 ms
+[TX] ep=67 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=104.57872340425533 ms
+[TX] ep=67 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=104.57872340425533 ms
+[PLACE] ep=67 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.875 MB/s state_cont=9.496096 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=67 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.875 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=68 LLAMA_1 pos=1 layer=0 START->CLOUD bw=4.8875 MB/s state_cont=4.219184 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=188.5626598465473 ms layer_total=259.7226598465473 ms
+[TX] ep=68 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=4.8875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=188.5626598465473 ms
+[PLACE] ep=68 LLAMA_2 pos=1 layer=100 START->CLOUD bw=0.575 MB/s state_cont=6.227936 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=6.793478260869566 ms layer_total=13.098246260869566 ms
+[TX] ep=68 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=0.575 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=6.793478260869566 ms
+[PLACE] ep=69 LLAMA_1 pos=1 layer=0 START->CLOUD bw=0.575 MB/s state_cont=4.222448 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=1602.7826086956522 ms layer_total=1612.406960695652 ms
+[TX] ep=69 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=0.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=1602.7826086956522 ms
+[TX] ep=69 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=0.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=1602.7826086956522 ms
+[PLACE] ep=69 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.7125 MB/s state_cont=9.502368 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=69 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.7125 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=70 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.7125 MB/s state_cont=2.146304 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=105.77905308464848 ms layer_total=119.22340508464849 ms
+[TX] ep=70 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.7125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=105.77905308464848 ms
+[TX] ep=70 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.7125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=105.77905308464848 ms
+[PLACE] ep=70 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8875 MB/s state_cont=9.496096 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=70 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8875 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=71 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8875 MB/s state_cont=2.113408 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=103.69620253164558 ms layer_total=113.32055453164558 ms
+[TX] ep=71 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=103.69620253164558 ms
+[TX] ep=71 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8875 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=103.69620253164558 ms
+[PLACE] ep=71 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.8625 MB/s state_cont=9.47696 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=71 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.8625 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=72 LLAMA_1 pos=1 layer=0 START->CLOUD bw=6.225 MB/s state_cont=2.149184 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=148.04819277108433 ms layer_total=157.67254477108435 ms
+[TX] ep=72 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=6.225 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=148.04819277108433 ms
+[TX] ep=72 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=6.225 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=148.04819277108433 ms
+[PLACE] ep=72 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.375 MB/s state_cont=9.594272 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=72 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.375 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=73 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.8375 MB/s state_cont=6.702960000000001 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=104.28288543140029 ms layer_total=120.97723743140028 ms
+[TX] ep=73 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.8375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=104.28288543140029 ms
+[TX] ep=73 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.8375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=104.28288543140029 ms
+[PLACE] ep=73 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.125 MB/s state_cont=13.277312 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=73 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.125 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=74 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.125 MB/s state_cont=2.140352 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=113.4276923076923 ms layer_total=119.7520443076923 ms
+[TX] ep=74 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.125 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[TX] ep=74 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.125 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=113.4276923076923 ms
+[PLACE] ep=74 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.25 MB/s state_cont=6.292512 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=74 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.25 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=75 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.25 MB/s state_cont=2.141824 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=99.63243243243242 ms layer_total=170.7924324324324 ms
+[TX] ep=75 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.25 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=99.63243243243242 ms
+[PLACE] ep=75 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.875 MB/s state_cont=6.145984 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=75 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.875 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=76 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.875 MB/s state_cont=2.13296 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=117.02857142857142 ms layer_total=133.72292342857142 ms
+[TX] ep=76 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.875 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=117.02857142857142 ms
+[TX] ep=76 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.875 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=117.02857142857142 ms
+[PLACE] ep=76 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.6 MB/s state_cont=9.490112 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=76 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.6 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=77 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.5625 MB/s state_cont=4.191856 pending=27.914352 ms profile_size_raw=0.00390625 layer_tx=96.37647058823529 ms layer_total=124.29082258823529 ms
+[TX] ep=77 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=9.5625 MB/s pending=27.914352 ms size_raw=0.9216 getter=get_input_size tx=96.37647058823529 ms
+[TX] ep=77 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.5625 MB/s pending=27.914352 ms size_raw=0.9216 getter=get_input_size tx=96.37647058823529 ms
+[PLACE] ep=77 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.350954577392471 MB/s state_cont=27.784176 pending=31.104768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=35.604768 ms
+[TX] ep=77 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.350954577392471 MB/s pending=31.104768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=78 LLAMA_1 pos=1 layer=0 START->CLOUD bw=10.425 MB/s state_cont=4.160848 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=88.40287769784172 ms layer_total=159.5628776978417 ms
+[TX] ep=78 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=10.425 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=88.40287769784172 ms
+[PLACE] ep=78 LLAMA_2 pos=1 layer=100 START->CLOUD bw=1.975 MB/s state_cont=9.494176 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=78 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=1.975 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=79 LLAMA_1 pos=1 layer=0 START->CLOUD bw=1.975 MB/s state_cont=4.210352 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=466.63291139240505 ms layer_total=480.07726339240503 ms
+[TX] ep=79 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=1.975 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=466.63291139240505 ms
+[TX] ep=79 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=1.975 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=466.63291139240505 ms
+[PLACE] ep=79 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.025 MB/s state_cont=6.190048 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=79 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.025 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=80 LLAMA_1 pos=1 layer=0 START->CLOUD bw=9.025 MB/s state_cont=2.113408 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=102.1163434903047 ms layer_total=118.8106954903047 ms
+[TX] ep=80 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=9.025 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=102.1163434903047 ms
+[TX] ep=80 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=9.025 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=102.1163434903047 ms
+[PLACE] ep=80 LLAMA_2 pos=1 layer=100 START->CLOUD bw=6.125 MB/s state_cont=16.662512 pending=16.674768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=21.174768 ms
+[TX] ep=80 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=6.125 MB/s pending=16.674768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=81 LLAMA_1 pos=1 layer=0 START->CLOUD bw=6.125 MB/s state_cont=2.177056 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=150.465306122449 ms layer_total=160.08965812244898 ms
+[TX] ep=81 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=6.125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=150.465306122449 ms
+[TX] ep=81 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=6.125 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=150.465306122449 ms
+[PLACE] ep=81 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.4 MB/s state_cont=9.56176 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=81 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.4 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=82 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.4 MB/s state_cont=2.149184 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=109.71428571428571 ms layer_total=116.03863771428571 ms
+[TX] ep=82 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.4 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=109.71428571428571 ms
+[TX] ep=82 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.4 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=109.71428571428571 ms
+[PLACE] ep=82 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.9 MB/s state_cont=6.181888 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=82 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.9 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=83 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.9 MB/s state_cont=2.17264 pending=20.574352 ms profile_size_raw=0.00390625 layer_tx=116.65822784810126 ms layer_total=137.23257984810124 ms
+[TX] ep=83 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.9 MB/s pending=20.574352 ms size_raw=0.9216 getter=get_input_size tx=116.65822784810126 ms
+[TX] ep=83 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.9 MB/s pending=20.574352 ms size_raw=0.9216 getter=get_input_size tx=116.65822784810126 ms
+[PLACE] ep=83 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.0 MB/s state_cont=9.527936 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=83 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.0 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=84 LLAMA_1 pos=1 layer=0 START->CLOUD bw=5.0 MB/s state_cont=4.216304 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=184.32 ms layer_total=193.94435199999998 ms
+[TX] ep=84 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=5.0 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=184.32 ms
+[TX] ep=84 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=5.0 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=184.32 ms
+[PLACE] ep=84 LLAMA_2 pos=1 layer=100 START->CLOUD bw=0.575 MB/s state_cont=6.175328 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=6.793478260869566 ms layer_total=13.098246260869566 ms
+[TX] ep=84 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=0.575 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=6.793478260869566 ms
+[PLACE] ep=85 LLAMA_1 pos=1 layer=0 START->CLOUD bw=0.575 MB/s state_cont=6.710352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=1602.7826086956522 ms layer_total=1612.406960695652 ms
+[TX] ep=85 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=0.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=1602.7826086956522 ms
+[TX] ep=85 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=0.575 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=1602.7826086956522 ms
+[PLACE] ep=85 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.8625 MB/s state_cont=9.597856 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=85 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.8625 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=86 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.802463916056192 MB/s state_cont=2.140352 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=104.69795829767044 ms layer_total=111.02231029767044 ms
+[TX] ep=86 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.802463916056192 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=104.69795829767044 ms
+[TX] ep=86 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.802463916056192 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=104.69795829767044 ms
+[PLACE] ep=86 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.6875 MB/s state_cont=6.297856 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=86 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.6875 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=87 LLAMA_1 pos=1 layer=0 START->CLOUD bw=0.8875 MB/s state_cont=4.442608 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=1038.4225352112678 ms layer_total=1044.7468872112677 ms
+[TX] ep=87 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=0.8875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=1038.4225352112678 ms
+[TX] ep=87 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=0.8875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=1038.4225352112678 ms
+[PLACE] ep=87 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.8375 MB/s state_cont=16.545327999999998 pending=31.694768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=36.194767999999996 ms
+[TX] ep=87 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.8375 MB/s pending=31.694768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=88 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.375 MB/s state_cont=4.247056 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=110.04179104477612 ms layer_total=123.48614304477611 ms
+[TX] ep=88 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.375 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=110.04179104477612 ms
+[TX] ep=88 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.375 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=110.04179104477612 ms
+[PLACE] ep=88 LLAMA_2 pos=1 layer=100 START->CLOUD bw=4.95 MB/s state_cont=23.677856 pending=27.894768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=32.394768 ms
+[TX] ep=88 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=4.95 MB/s pending=27.894768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=89 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.3875 MB/s state_cont=4.191856 pending=6.324352 ms profile_size_raw=0.00390625 layer_tx=272.05904059040586 ms layer_total=278.38339259040583 ms
+[TX] ep=89 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=3.3875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=272.05904059040586 ms
+[TX] ep=89 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.3875 MB/s pending=6.324352 ms size_raw=0.9216 getter=get_input_size tx=272.05904059040586 ms
+[PLACE] ep=89 LLAMA_2 pos=1 layer=100 START->CLOUD bw=9.4625 MB/s state_cont=6.196064 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=89 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=9.4625 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=90 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.0375 MB/s state_cont=2.147104 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=114.66251944012441 ms layer_total=185.8225194401244 ms
+[TX] ep=90 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.0375 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=114.66251944012441 ms
+[PLACE] ep=90 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.725 MB/s state_cont=9.527936 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=90 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.725 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=91 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.6125 MB/s state_cont=4.226319999999999 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=107.00725689404933 ms layer_total=120.45160889404933 ms
+[TX] ep=91 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=8.6125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=107.00725689404933 ms
+[TX] ep=91 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.6125 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=107.00725689404933 ms
+[PLACE] ep=91 LLAMA_2 pos=1 layer=100 START->CLOUD bw=6.45 MB/s state_cont=19.434176 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=91 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=6.45 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=92 LLAMA_1 pos=1 layer=0 START->CLOUD bw=4.825 MB/s state_cont=2.15968 pending=20.574352 ms profile_size_raw=0.00390625 layer_tx=191.00518134715026 ms layer_total=262.1651813471503 ms
+[TX] ep=92 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=4.825 MB/s pending=20.574352 ms size_raw=0.9216 getter=get_input_size tx=191.00518134715026 ms
+[PLACE] ep=92 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.2375 MB/s state_cont=20.407312 pending=20.554768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=25.054768 ms
+[TX] ep=92 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.2375 MB/s pending=20.554768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=93 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.2375 MB/s state_cont=2.152448 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=127.33678756476685 ms layer_total=136.96113956476685 ms
+[TX] ep=93 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.2375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=127.33678756476685 ms
+[TX] ep=93 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.2375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=127.33678756476685 ms
+[PLACE] ep=93 LLAMA_2 pos=1 layer=100 START->CLOUD bw=2.475 MB/s state_cont=6.17696 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=93 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=2.475 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=94 LLAMA_1 pos=1 layer=0 START->CLOUD bw=2.475 MB/s state_cont=2.125088 pending=16.694352 ms profile_size_raw=0.00390625 layer_tx=372.3636363636363 ms layer_total=389.05798836363635 ms
+[TX] ep=94 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=2.475 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=372.3636363636363 ms
+[TX] ep=94 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=2.475 MB/s pending=16.694352 ms size_raw=0.9216 getter=get_input_size tx=372.3636363636363 ms
+[PLACE] ep=94 LLAMA_2 pos=1 layer=100 START->CLOUD bw=5.6875 MB/s state_cont=6.194176 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=94 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=5.6875 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=95 LLAMA_1 pos=1 layer=0 START->CLOUD bw=1.4804664321508385 MB/s state_cont=6.717104000000001 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=622.5065155047716 ms layer_total=635.9508675047717 ms
+[TX] ep=95 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=1.4804664321508385 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=622.5065155047716 ms
+[TX] ep=95 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=1.4804664321508385 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=622.5065155047716 ms
+[PLACE] ep=95 LLAMA_2 pos=1 layer=100 START->CLOUD bw=7.125 MB/s state_cont=9.502368 pending=16.674768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=21.174768 ms
+[TX] ep=95 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=7.125 MB/s pending=16.674768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=96 LLAMA_1 pos=1 layer=0 START->CLOUD bw=7.2375 MB/s state_cont=6.710352 pending=9.624352 ms profile_size_raw=0.00390625 layer_tx=127.33678756476685 ms layer_total=136.96113956476685 ms
+[TX] ep=96 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=7.2375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=127.33678756476685 ms
+[TX] ep=96 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=7.2375 MB/s pending=9.624352 ms size_raw=0.9216 getter=get_input_size tx=127.33678756476685 ms
+[PLACE] ep=96 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.5625 MB/s state_cont=6.187008 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=96 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.5625 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=97 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.5625 MB/s state_cont=2.141824 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=107.63211678832116 ms layer_total=178.79211678832115 ms
+[TX] ep=97 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.5625 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=107.63211678832116 ms
+[PLACE] ep=97 LLAMA_2 pos=1 layer=100 START->CLOUD bw=6.025 MB/s state_cont=6.227936 pending=6.304768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=10.804768 ms
+[TX] ep=97 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=6.025 MB/s pending=6.304768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=98 LLAMA_1 pos=1 layer=0 START->CLOUD bw=3.3 MB/s state_cont=2.147104 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=279.2727272727273 ms layer_total=350.4327272727273 ms
+[TX] ep=98 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=3.3 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=279.2727272727273 ms
+[PLACE] ep=98 LLAMA_2 pos=1 layer=100 START->CLOUD bw=4.275 MB/s state_cont=9.465504 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=98 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=4.275 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=99 LLAMA_1 pos=1 layer=0 START->CLOUD bw=4.275 MB/s state_cont=2.166784 pending=13.444352 ms profile_size_raw=0.00390625 layer_tx=215.57894736842104 ms layer_total=229.02329936842102 ms
+[TX] ep=99 layer=0 dst_node=0 segment=0 pos=None UNKNOWN->CLOUD bw=4.275 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=215.57894736842104 ms
+[TX] ep=99 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=4.275 MB/s pending=13.444352 ms size_raw=0.9216 getter=get_input_size tx=215.57894736842104 ms
+[PLACE] ep=99 LLAMA_2 pos=1 layer=100 START->CLOUD bw=8.765069643403029 MB/s state_cont=13.335488 pending=13.424768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=17.924768 ms
+[TX] ep=99 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=8.765069643403029 MB/s pending=13.424768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+[PLACE] ep=100 LLAMA_1 pos=1 layer=0 START->CLOUD bw=8.6125 MB/s state_cont=4.216304 pending=23.704352 ms profile_size_raw=0.00390625 layer_tx=107.00725689404933 ms layer_total=178.16725689404933 ms
+[TX] ep=100 layer=0 dst_node=1 segment=1 pos=1 UNKNOWN->CLOUD bw=8.6125 MB/s pending=23.704352 ms size_raw=0.9216 getter=get_input_size tx=107.00725689404933 ms
+[PLACE] ep=100 LLAMA_2 pos=1 layer=100 START->CLOUD bw=10.0875 MB/s state_cont=13.277312 pending=9.604768 ms profile_size_raw=0.00390625 layer_tx=4.5 ms layer_total=14.104768 ms
+[TX] ep=100 layer=100 dst_node=0 segment=2 pos=1 EDGE->CLOUD bw=10.0875 MB/s pending=9.604768 ms size_raw=0.00390625 getter=get_output_size tx=4.5 ms
+
+Mean latency: 2449.47 ms
+Latency std: 969.92 ms
+K distribution: {5: 89, 10: 10, 15: 1}
+
+Assignment counts:
+YOLOS       : edge=13, cloud=87, edge=13.0%, cloud=87.0%
+LLAMA 1     : edge=0, cloud=8323, edge=0.0%, cloud=100.0%
+LLAMA 2     : edge=0, cloud=11336, edge=0.0%, cloud=100.0%
+BART        : edge=0, cloud=6182, edge=0.0%, cloud=100.0%
+
+Overall assignment distribution:
+Edge:  0.05%
+Cloud: 99.95%
+
+Plot saved as assignment_distribution_graph1_idle_p1_stochastic.png
+plot_assignment.py:330: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+LLaMA position distribution (EOS-eligible assignments):
+LLAMA_1 | 001-050 | 0 | 5000 | 5000 | 0.0 | 100.0
+LLAMA_1 | 051-100 | 0 | 3323 | 3323 | 0.0 | 100.0
+LLAMA_2 | 001-050 | 0 | 5000 | 5000 | 0.0 | 100.0
+LLAMA_2 | 051-100 | 0 | 5000 | 5000 | 0.0 | 100.0
+LLAMA_2 | 101-150 | 0 | 1335 | 1335 | 0.0 | 100.0
+LLAMA_2 | 151-200 | 0 | 1 | 1 | 0.0 | 100.0
+[DEBUG] counters: {'layers': 25841, 'transfers': 287, 'completed_episodes': 100}
+[DEBUG] files: /Users/ayushmarasini/Downloads/LLM/LLM_RL_offloading/results/llama_sanity

@@ -299,8 +299,7 @@ class UnifiedPPOCOT:
         return chains
 
     def start_episode(self, state) -> EpisodePlan:
-        self.simulator.reset_layer_count()
-        self.simulator.reset_episode_time()
+        # Simulator already reset by create_initial_state().
 
         self.trajectory = []
         self.prev_subgroup_action = None

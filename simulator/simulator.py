@@ -340,7 +340,7 @@ class CloudEdgeSimulator:
         new_cloud_pending = max(effective_cloud_times)
 
         if isAllCloud:
-            key = (8, 8, 8)
+            key = (6, 6, 6)
             row = self.contention_map.get(key)
 
             if row is None:

@@ -1,0 +1,54 @@
+[OK] Loaded 216 contention combinations
+[OK] Loaded 3268 contention samples (0.000s - 924.690s)
+================================================================================
+EVALUATING: Unified PPO-COT
+================================================================================
+Graph:             graph1
+Environment:       moving
+Contention trace:  simulator/data/contention_log_20261215_153925.csv
+Checkpoint path:   unified_ppo_cot_graph1_555_dynamic_init.pt
+Episodes:          2000
+================================================================================
+[UnifiedPPOCOT] Loaded from unified_ppo_cot_graph1_555_dynamic_init.pt (episodes=10000, best=1656.9ms)
+Action selection: greedy
+Assignment history: results/greedy_assignments/rl_cot_555_dynamic_init_assignments.npy (2000 episodes)
+Segment mapping: results/greedy_assignments/rl_cot_555_dynamic_init_segments.npy
+
+================================================================================
+FINAL TRAINED RL-COT POLICY: 555
+================================================================================
+Evaluation episodes: 2000
+Assignment matrix: (2000, 401)
+Unrecorded node slots (excluded): 277567
+
+Greedy assignment distribution:
+YOLOS     : edge=0, cloud=2000, edge=0.00%, cloud=100.00%
+LLAMA 1   : edge=0, cloud=166160, edge=0.00%, cloud=100.00%
+LLAMA 2   : edge=0, cloud=228736, edge=0.00%, cloud=100.00%
+BART      : edge=127245, cloud=292, edge=99.77%, cloud=0.23%
+
+Overall assignment distribution:
+Edge:  127245 (24.26%)
+Cloud: 397188 (75.74%)
+
+Grouping distribution:
+K= 10:  2000 episodes (100.00%)
+
+Execution mode distribution:
+execution_mode
+partitioned    2000
+
+--------------------------------------------------------------------------------
+PERFORMANCE
+--------------------------------------------------------------------------------
+Mean latency:       5911.9635 ms
+Mean time/token:    22.7286 ms
+Std time/token:     1.5958 ms
+P95 time/token:     24.6550 ms
+Global time/token:  22.7176 ms
+Mean groups:        10.0000
+================================================================================
+
+Summary saved: results/greedy_assignments/rl_cot_555_dynamic_init_summary.csv
+Episode statistics saved: results/greedy_assignments/rl_cot_555_dynamic_init_episodes.csv
+Plot saved: results/greedy_assignments/rl_cot_555_dynamic_init_distribution.png
